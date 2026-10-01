@@ -7,8 +7,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
-  title: { default: "Ratio - Think twice. Decide better.", template: "%s | Ratio" },
-  description: "A consensus engine for decisions informed by strong arguments from every side.",
+  title: { default: "Spencer County Electric Bill Poll", template: "%s | Ratio" },
+  description: "CenterPoint's average residential bill jumped from $177 to $221/month in one year. Five anonymous questions, 45 seconds — make your voice count in Spencer County.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000")
 };
 
