@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
-  title: { default: "Spencer County Electric Bill Poll", template: "%s | Ratio" },
+  title: { default: "Spencer County - CenterPoint", template: "%s | Ratio" },
   description: "CenterPoint's average residential bill jumped from $177 to $221/month in one year. Five anonymous questions, 45 seconds — make your voice count in Spencer County.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000")
 };
