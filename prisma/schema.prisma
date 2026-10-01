@@ -1,0 +1,34 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model PollResponse {
+  id           String   @id @default(cuid())
+  pollId       String   @default("spencer-centerpoint-2026")
+  respondentId String
+  questionId   Int
+  option       String
+  zip          String?
+  deviceId     String
+  ipHash       String
+  createdAt    DateTime @default(now())
+
+  @@index([pollId, questionId])
+  @@index([pollId, createdAt])
+  @@index([pollId, respondentId])
+  @@index([pollId, deviceId])
+}
+
+model RateLimit {
+  id        String   @id @default(cuid())
+  actorHash String
+  window    DateTime
+  count     Int      @default(1)
+
+  @@unique([actorHash, window])
+}
