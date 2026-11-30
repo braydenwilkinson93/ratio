@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/db";
+import { corydonDb } from "@/lib/corydon-db";
 export const dynamic="force-dynamic";
 export async function GET(){
  try {
- const groups=await prisma.corydonBallot.groupBy({by:["before","after"],where:{after:{not:null}},_count:{_all:true}});
+ const groups=await corydonDb().corydonBallot.groupBy({by:["before","after"],where:{after:{not:null}},_count:{_all:true}});
  const completed=groups.reduce((n,g)=>n+g._count._all,0);
  const headers={"Cache-Control":"no-store"};
  if(completed<10)return NextResponse.json({available:false,minimum:10},{headers});
