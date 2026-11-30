@@ -32,3 +32,11 @@ model RateLimit {
 
   @@unique([actorHash, window])
 }
+
+model CorydonBallot {
+  sessionId String @id
+  before String
+  after String?
+  createdAt DateTime @default(now()) @db.Timestamptz
+  finishedAt DateTime? @db.Timestamptz
+}

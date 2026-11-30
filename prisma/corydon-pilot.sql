@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS "CorydonBallot" ("sessionId" TEXT PRIMARY KEY, "before" TEXT NOT NULL CHECK ("before" IN ('approve','conditions','oppose','unsure')), "after" TEXT CHECK ("after" IN ('approve','conditions','oppose','unsure')), "createdAt" TIMESTAMPTZ NOT NULL DEFAULT now(), "finishedAt" TIMESTAMPTZ);
