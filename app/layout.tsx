@@ -7,8 +7,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
-  title: { default: "Spencer County - CenterPoint", template: "%s | Ratio" },
-  description: "CenterPoint's average residential bill jumped from $177 to $221/month in one year. Five anonymous questions, 45 seconds — make your voice count in Spencer County.",
+  title: { default: "Ratio — Corydon Edition", template: "%s | Ratio" },
+  description: "An independent civic participation pilot in Corydon, Indiana. Vote, consider competing arguments, and vote again.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000")
 };
 

@@ -61,5 +61,9 @@ try {
   check("round two overwrite rejected",(await request("POST",cookie,{round:2,choice:"approve"})).status===409);
   const final=await request("GET",cookie);
   check("original paired votes persisted",final.status===200&&final.data.before==="oppose"&&final.data.after==="conditions");
-  console.log("CORYDON SMOKE PASSED: "+passed+"/12");
+  const oldVote=await fetch(base+"/api/vote",{method:"POST"});
+  check("legacy voting archived",oldVote.status===410);
+  const oldAdmin=await fetch(base+"/api/admin/stats");
+  check("legacy admin API archived",oldAdmin.status===410);
+  console.log("CORYDON SMOKE PASSED: "+passed+"/14");
 } finally {child.kill("SIGTERM");}

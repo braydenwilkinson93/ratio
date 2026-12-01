@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Ratio",
     short_name: "Ratio",
-    description: "CenterPoint's bill jumped from $177 to $221/month. Five anonymous questions — make your voice count in Spencer County.",
+    description: "Ratio's bill jumped from $177 to $221/month. Five anonymous questions — make your voice count in Corydon.",
     start_url: "/",
     display: "standalone",
     background_color: "#071b29",
