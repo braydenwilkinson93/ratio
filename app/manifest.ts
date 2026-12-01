@@ -4,10 +4,10 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Ratio",
     short_name: "Ratio",
-    description: "Ratio's bill jumped from $177 to $221/month. Five anonymous questions — make your voice count in Corydon.",
+    description: "Independent civic discussion in Corydon, Indiana. Vote, consider competing arguments, and vote again.",
     start_url: "/",
     display: "standalone",
-    background_color: "#071b29",
-    theme_color: "#1677ff"
+    background_color: "#f6f2e9",
+    theme_color: "#194c3b"
   };
 }
