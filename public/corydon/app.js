@@ -29,7 +29,7 @@ function render(focus=false){
  if(phase===3)html='<h2 id="flow-title" tabindex="-1">Round 2 · Where do you stand now?</h2><p>You don’t have to change your position.</p>'+ballot(2,'Record final vote')+'<button class="link" id="back" type="button">Read the arguments again</button>';
  if(phase===4)html='<h2 id="flow-title" tabindex="-1">Your two votes</h2><div class="result"><p><strong>First vote:</strong> '+opts[state.before]+'</p><p><strong>Final vote:</strong> '+opts[state.after]+'</p></div><p>'+(state.before===state.after?'Your position stayed the same.':'Your position changed after reading the case.')+' This shows your result only, not a representative community opinion.</p><p>If you want the town to hear your view, use the public hearing in the official notice. Ratio does not submit it for you.</p>';
  $('screen').innerHTML=html;
- $('storage').textContent='Votes are stored by Ratio with a random browser identifier. No name is requested. This is not a verified resident poll.';
+ $('storage').textContent='Votes are stored with a random browser identifier. No name is requested. A keyed network-address hash helps limit abuse. This is a self-selected pilot, not a verified resident poll.';
  $('reset').hidden=true;
  if($('vote'))$('vote').addEventListener('submit',async ev=>{
    ev.preventDefault();const val=new FormData(ev.currentTarget).get('choice');if(!Object.hasOwn(opts,val))return;
@@ -38,6 +38,13 @@ function render(focus=false){
  });
  if($('read'))$('read').onclick=()=>{state.read=true;render(true);};
  if($('back'))$('back').onclick=()=>{state.read=false;render(true);};
+ if(phase===4){
+ const status=document.createElement('p');status.className='small';status.setAttribute('role','status');$('screen').append(status);
+ status.textContent='Loading community results…';
+ fetch('/api/corydon/results',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error();return r.json();}).then(r=>{
+ status.textContent=r.available? r.changed+' of '+r.completed+' completed ballots changed position. Self-selected responses; not representative.':'Community results will appear after ten completed ballots.';
+ }).catch(()=>{status.textContent='Community results are temporarily unavailable.';});
+ }
  if(focus)$('flow-title').focus();
 }
 fetch('/api/corydon/vote',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('Voting temporarily unavailable');state=await r.json();ready=true;render();}).catch(()=>{$('screen').textContent='Voting temporarily unavailable. Reload to retry.';});
